@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital Sederhana</title>
+    <style>
+        /* Gaya Tampilan (CSS) */
+        body {
+            background-color: #1a1a1a;
+            color: #00ffcc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .clock-container {
+            text-align: center;
+            border: 2px solid #00ffcc;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+
+        #clock {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+
+        #date {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div id="clock">00:00:00</div>
+        <div id="date">Memuat tanggal...</div>
+    </div>
+
+    <script>
+        // Logika Jam (JavaScript)
+        function updateClock() {
+            const now = new Date();
+            
+            // Ambil Jam, Menit, Detik
+            let hours = now.getHours().toString().padStart(2, '0');
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            let seconds = now.getSeconds().toString().padStart(2, '0');
+            
+            // Tampilkan Jam
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // Tampilkan Tanggal
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Jalankan fungsi setiap 1 detik
+        setInterval(updateClock, 1000);
+        updateClock(); // Jalankan langsung saat halaman dibuka
+    </script>
+</body>
+</html>
